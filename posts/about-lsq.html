@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我 | LSQ Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color:#050505; --text-primary:#fff; --text-secondary:#a1a1aa; --card-bg:rgba(255,255,255,.03); --card-border:rgba(255,255,255,.08); --accent-1:#c084fc; --accent-2:#38bdf8; --accent-3:#f472b6; }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins','Noto Sans SC',sans-serif;background:var(--bg-color);color:var(--text-primary);line-height:1.8;min-height:100vh;overflow-x:hidden}
+        .bg-glow{position:fixed;width:58vw;height:58vw;top:-30vw;left:-24vw;z-index:-1;filter:blur(92px);background:radial-gradient(circle,rgba(192,132,252,.16) 0%,rgba(56,189,248,.1) 50%,transparent 100%);animation:float 16s infinite alternate ease-in-out}
+        .bg-glow:nth-child(2){top:auto;left:auto;right:-20vw;bottom:-20vw;background:radial-gradient(circle,rgba(244,114,182,.16) 0%,rgba(56,189,248,.08) 50%,transparent 100%);animation-delay:-8s}
+        @keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(8vw,10vh) scale(1.12)}}
+        .container{max-width:900px;margin:0 auto;padding:4rem 1.5rem 5rem}
+        .back-link{display:inline-block;text-decoration:none;color:var(--text-primary);border:1px solid var(--card-border);background:var(--card-bg);padding:.55rem 1rem;border-radius:999px;margin-bottom:2rem;transition:.25s}
+        .back-link:hover{transform:translateY(-2px);border-color:rgba(192,132,252,.45)}
+        article{background:var(--card-bg);border:1px solid var(--card-border);border-radius:28px;padding:2.2rem;backdrop-filter:blur(14px)}
+        .tag{display:inline-block;padding:.35rem .9rem;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#e9d5ff;background:rgba(192,132,252,.2);margin-bottom:1rem}
+        h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.25;margin-bottom:.7rem;background:linear-gradient(135deg,var(--accent-1),var(--accent-2),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .meta{color:#71717a;margin-bottom:1.6rem;font-size:.92rem}
+        p{color:var(--text-secondary);margin-bottom:1.2rem}
+        h2{font-size:1.35rem;margin:2rem 0 .7rem;color:var(--text-primary)}
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div><div class="bg-glow"></div>
+    <div class="container">
+        <a class="back-link" href="../index.html">← 返回首页</a>
+        <article>
+            <span class="tag">关于我</span>
+            <h1>我是 LSQ，一名喜欢把技术做出美感的开发者</h1>
+            <div class="meta">全栈开发者 / 视觉设计爱好者 / 创作型学习者</div>
+            <p>我日常主要在 JavaScript/TypeScript 生态里工作，专注前端体验、交互细节和产品完成度。对我来说，代码不只是实现功能，更是传达风格和思考的媒介。</p>
+            <h2>我在做什么</h2>
+            <p>最近在持续打磨个人博客、尝试更有“呼吸感”的界面布局，并把开发过程中的实践记录成文章，希望帮助更多独立创作者快速搭建自己的线上作品空间。</p>
+            <h2>我的工作方式</h2>
+            <p>先拆问题，再做信息分层，最后补视觉语言。这个顺序能确保页面不是“好看但难用”，而是“好看且顺手”。</p>
+            <h2>一点小目标</h2>
+            <p>未来一年，我想发布一套开源博客组件，把动画、排版、卡片系统全部模块化，让个人网站搭建像拼乐高一样轻松。</p>
+        </article>
+    </div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bento UI 的哲学与实现 | LSQ Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-1: #c084fc;
+            --accent-2: #38bdf8;
+            --accent-3: #f472b6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, rgba(192,132,252,0.16) 0%, rgba(56,189,248,0.1) 50%, transparent 100%);
+            top: -25vw;
+            left: -25vw;
+            z-index: -1;
+            filter: blur(90px);
+            animation: drift 16s infinite alternate ease-in-out;
+        }
+
+        .bg-glow:nth-child(2) {
+            background: radial-gradient(circle, rgba(244,114,182,0.15) 0%, rgba(192,132,252,0.1) 50%, transparent 100%);
+            top: auto;
+            left: auto;
+            right: -20vw;
+            bottom: -20vw;
+            animation-delay: -8s;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(8vw, 10vh) scale(1.15); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem 5rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 2rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            border-color: rgba(56,189,248,0.45);
+        }
+
+        article {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 2.2rem;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #e879f9;
+            background: rgba(192,132,252,0.18);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.4rem);
+            line-height: 1.25;
+            margin-bottom: 0.7rem;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta {
+            color: #71717a;
+            margin-bottom: 1.6rem;
+            font-size: 0.92rem;
+        }
+
+        p { color: var(--text-secondary); margin-bottom: 1.2rem; }
+
+        h2 {
+            font-size: 1.4rem;
+            margin: 2rem 0 0.7rem;
+            color: var(--text-primary);
+        }
+
+        .quote {
+            border-left: 3px solid rgba(56,189,248,0.6);
+            padding-left: 1rem;
+            color: #cbd5e1;
+            font-style: italic;
+        }
+
+        @media (max-width: 640px) {
+            article { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <a class="back-link" href="../index.html">← 返回首页</a>
+
+        <article>
+            <span class="tag">年度精选</span>
+            <h1>2026 年现代前端设计趋势：Bento UI 的哲学与实现</h1>
+            <div class="meta">发布于 2026-02-28 · 阅读约 6 分钟</div>
+
+            <p>过去几年里，界面设计开始从单一线性叙事，转向更接近「信息拼贴」的表达方式。Bento UI 本质上不是为了炫技，而是为了让用户在第一屏就拿到结构化的信息密度。</p>
+
+            <h2>为什么它有效</h2>
+            <p>传统列表更像目录，Bento 更像摘要。通过不同卡片尺寸和视觉权重，用户会本能地先看重点内容，再滑向次级信息，这种浏览路径符合人类扫描式阅读习惯。</p>
+            <p class="quote">布局的目标不是整齐，而是引导注意力。</p>
+
+            <h2>落地时最容易踩的坑</h2>
+            <p>第一，卡片层级不清晰，结果看起来像随机拼图。第二，动效太多导致信息干扰。第三，移动端直接缩放桌面布局，造成阅读断裂。</p>
+
+            <h2>我的实践建议</h2>
+            <p>先做信息分级，再做网格分配。你可以先用三类卡片尺寸（主信息、辅助信息、状态信息）建立节奏，之后才补渐变和高光效果。视觉风格是加分项，结构才是基础分。</p>
+            <p>如果你正在重构个人站点，不妨从首页开始试一次 Bento：用 6~8 张卡片承载核心内容，通常比长列表更有记忆点。</p>
+        </article>
+    </div>
+</body>
+</html>

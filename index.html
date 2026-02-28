@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的创意思想空间 | 个人博客</title>
+    <!-- 引入谷歌字体，混用衬线和无衬线让排版更现代 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-1: #c084fc; /* 紫色 */
+            --accent-2: #38bdf8; /* 蓝色 */
+            --accent-3: #f472b6; /* 粉色 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 动态发光背景粒子 */
+        .bg-glow {
+            position: fixed;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(192,132,252,0.15) 0%, rgba(56,189,248,0.1) 50%, transparent 100%);
+            top: -30vw;
+            left: -30vw;
+            z-index: -1;
+            filter: blur(90px);
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .bg-glow:nth-child(2) {
+            background: radial-gradient(circle, rgba(244,114,182,0.15) 0%, rgba(192,132,252,0.1) 50%, transparent 100%);
+            top: auto;
+            bottom: -30vw;
+            left: auto;
+            right: -20vw;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(15vw, 15vh) scale(1.2); }
+        }
+
+        /* 主体布局 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 头部介绍区 */
+        header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-inline: auto;
+            font-weight: 300;
+        }
+
+        /* 便当盒网格布局 (Bento Grid) */
+        #bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 1.5rem;
+        }
+
+        /* 单个卡片样式 */
+        .bento-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        /* 鼠标探照灯交互效果：光束 */
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(
+                800px circle at var(--mouse-x) var(--mouse-y), 
+                rgba(255, 255, 255, 0.08),
+                transparent 40%
+            );
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        /* 鼠标探照灯交互效果：边框高亮 */
+        .bento-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: radial-gradient(
+                400px circle at var(--mouse-x) var(--mouse-y), 
+                rgba(255, 255, 255, 0.4),
+                transparent 40%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .bento-card:hover::before,
+        .bento-card:hover::after {
+            opacity: 1;
+        }
+
+        /* 卡片内容层级提高，避免被光晕遮挡 */
+        .bento-card > * {
+            z-index: 2;
+            position: relative;
+        }
+
+        /* 网格跨度控制 */
+        .card-profile { grid-column: span 2; grid-row: span 2; justify-content: flex-end; background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.05) 100%); }
+        .card-featured { grid-column: span 2; grid-row: span 1; background: linear-gradient(135deg, rgba(192,132,252,0.1), rgba(56,189,248,0.1)); border: 1px solid rgba(192,132,252,0.2); }
+        .card-small { grid-column: span 1; grid-row: span 1; }
+        .card-wide { grid-column: span 2; grid-row: span 1; }
+        .card-social { background: linear-gradient(135deg, #1e1b4b, #312e81); display: flex; align-items: center; justify-content: center; text-align: center; }
+
+        /* 卡片内元素排版 */
+        .profile-avatar { 
+            width: 100px; height: 100px; border-radius: 50%; 
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); 
+            margin-bottom: auto; display: flex; align-items: center; justify-content: center; 
+            font-size: 2.5rem; font-weight: 800; color: #fff;
+            box-shadow: 0 10px 25px rgba(192,132,252,0.4);
+        }
+        
+        .profile-title { font-size: 2.5rem; margin: 1rem 0 0.5rem; font-weight: 800; }
+        .tag { 
+            display: inline-block; padding: 0.4rem 1rem; border-radius: 50px; 
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+            background: rgba(255,255,255,0.1); margin-bottom: 1rem; width: fit-content;
+        }
+        .tag-special { background: rgba(192,132,252,0.2); color: #e879f9; }
+        
+        h3 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 700; line-height: 1.4; transition: color 0.3s; }
+        .bento-card:hover h3 { color: var(--accent-2); }
+        
+        p { color: var(--text-secondary); font-size: 0.95rem; font-weight: 300; }
+        .date { font-size: 0.85rem; color: #71717a; margin-top: 1rem; font-family: 'Poppins', sans-serif;}
+
+        /* Icon 占位 (用 CSS 绘制简单图形) */
+        .icon-circle { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent-3); margin-bottom: 1rem;}
+        .icon-square { width: 40px; height: 40px; border-radius: 10px; background: rgba(56,189,248,0.2); margin-bottom: 1rem; transform: rotate(15deg); }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            #bento-grid { grid-template-columns: repeat(3, 1fr); }
+            .card-featured { grid-column: span 3; }
+        }
+        @media (max-width: 768px) {
+            #bento-grid { grid-template-columns: repeat(2, 1fr); }
+            .card-profile { grid-column: span 2; }
+            .card-featured, .card-wide { grid-column: span 2; }
+        }
+        @media (max-width: 480px) {
+            #bento-grid { grid-template-columns: 1fr; display: flex; flex-direction: column; }
+            .bento-card { min-height: 250px; }
+            header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态背景层 -->
+    <div class="bg-glow"></div>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <!-- 头部区域 -->
+        <header>
+            <h1>Creative Vision.</h1>
+            <p>探索代码、设计与生活的交汇点。这里是我记录灵感与思考的数字花园。</p>
+        </header>
+
+        <!-- 内容网格区域 -->
+        <main id="bento-grid">
+            
+            <!-- 个人简介卡片 (占位大) -->
+            <a href="./posts/about-lsq.html" class="bento-card card-profile">
+                <div class="profile-avatar">L</div>
+                <div>
+                    <span class="tag">关于我</span>
+                    <h2 class="profile-title">我是 LSQ</h2>
+                    <p>全栈开发者 / 视觉设计狂热者 / 终身学习者。<br>热衷于构建美观、流畅且充满高级交互体验的现代 Web 应用。</p>
+                </div>
+            </a>
+
+            <!-- 置顶文章卡片 -->
+            <a href="./posts/bento-ui-2026.html" class="bento-card card-featured">
+                <div>
+                    <span class="tag tag-special">🔥 年度精选</span>
+                    <h3>2026年现代前端设计趋势：Bento UI 的哲学与实现</h3>
+                    <p>为什么苹果等顶级科技巨头都在疯狂使用网格化布局？我们将从设计心理学和 CSS Grid 架构两个维度深入剖析便当盒设计的魅力所在。</p>
+                </div>
+                <div class="date">Feb 28, 2026</div>
+            </a>
+
+            <!-- 技能/标签卡片 -->
+            <a href="./posts/tibet-photo-diary.html" class="bento-card card-small">
+                <div class="icon-circle"></div>
+                <div>
+                    <span class="tag">核心技能</span>
+                    <h3>React & Vue 生态体系探索</h3>
+                </div>
+            </a>
+
+            <!-- 日常随笔卡片 -->
+            <a href="./posts/react-vue-ecosystem.html" class="bento-card card-small">
+                <div class="icon-square"></div>
+                <div>
+                    <span class="tag">生活随笔</span>
+                    <h3>一次说走就走的西藏摄影纪行</h3>
+                </div>
+                <div class="date">Jan 02, 2026</div>
+            </a>
+
+            <!-- 宽横向展示卡片 -->
+            <a href="./posts/project-nexus.html" class="bento-card card-wide">
+                <div>
+                    <span class="tag">开源项目</span>
+                    <h3>Project Nexus：下一代终端交互 CLI</h3>
+                    <p>基于 Rust 和 Node.js 构建，为开发者提供极客风拉满的命令行界面，集成了大语言模型的代码自动生成功能。</p>
+                </div>
+            </a>
+
+            <!-- 社交/联系卡片 -->
+            <a href="./posts/contact.html" class="bento-card card-small card-social">
+                <div>
+                    <h3 style="margin: 0; font-size: 2rem;">Let's Talk</h3>
+                    <p style="margin-top: 10px; color: #a5b4fc; font-weight: 400;">hi@lsq.design</p>
+                </div>
+            </a>
+
+        </main>
+    </div>
+
+    <!-- 交互脚本：鼠标探照灯跟随效果计算 -->
+    <script>
+        const cards = document.querySelectorAll('.bento-card');
+        
+        // 绑定鼠标移动事件给外层容器（也可以给 window），这样计算出的坐标传递给每个卡片
+        document.getElementById('bento-grid').onmousemove = e => {
+            for(const card of cards) {
+                const rect = card.getBoundingClientRect();
+                // 计算鼠标相对于当前卡片内部的坐标位置
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // 设置 CSS 变量，CSS 中通过 var(--mouse-x) 读取
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            };
+        }
+    </script>
+</body>
+</html>

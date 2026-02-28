@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React & Vue 生态体系探索 | LSQ Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color:#050505; --text-primary:#fff; --text-secondary:#a1a1aa; --card-bg:rgba(255,255,255,.03); --card-border:rgba(255,255,255,.08); --accent-1:#c084fc; --accent-2:#38bdf8; --accent-3:#f472b6; }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins','Noto Sans SC',sans-serif;background:var(--bg-color);color:var(--text-primary);line-height:1.8;min-height:100vh;overflow-x:hidden}
+        .bg-glow{position:fixed;width:52vw;height:52vw;top:-24vw;left:-22vw;z-index:-1;filter:blur(90px);background:radial-gradient(circle,rgba(56,189,248,.16) 0%,rgba(192,132,252,.1) 50%,transparent 100%);animation:float 15s infinite alternate ease-in-out}
+        .bg-glow:nth-child(2){top:auto;left:auto;right:-18vw;bottom:-18vw;background:radial-gradient(circle,rgba(192,132,252,.16) 0%,rgba(244,114,182,.08) 50%,transparent 100%);animation-delay:-7s}
+        @keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-6vw,8vh) scale(1.12)}}
+        .container{max-width:900px;margin:0 auto;padding:4rem 1.5rem 5rem}
+        .back-link{display:inline-block;text-decoration:none;color:var(--text-primary);border:1px solid var(--card-border);background:var(--card-bg);padding:.55rem 1rem;border-radius:999px;margin-bottom:2rem;transition:.25s}
+        .back-link:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.45)}
+        article{background:var(--card-bg);border:1px solid var(--card-border);border-radius:28px;padding:2.2rem;backdrop-filter:blur(14px)}
+        .tag{display:inline-block;padding:.35rem .9rem;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.18);margin-bottom:1rem}
+        h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.25;margin-bottom:.7rem;background:linear-gradient(135deg,var(--accent-2),var(--accent-1),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .meta{color:#71717a;margin-bottom:1.6rem;font-size:.92rem}
+        p{color:var(--text-secondary);margin-bottom:1.2rem}
+        h2{font-size:1.35rem;margin:2rem 0 .7rem;color:var(--text-primary)}
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div><div class="bg-glow"></div>
+    <div class="container">
+        <a class="back-link" href="../index.html">← 返回首页</a>
+        <article>
+            <span class="tag">核心技能</span>
+            <h1>React 与 Vue 生态体系探索</h1>
+            <div class="meta">从框架能力到工程化协作的实践记录</div>
+            <p>React 给我的是高度自由的组合思维，Vue 给我的是清晰稳定的开发节奏。它们并不是“二选一”，而是两套解决问题的方法论。</p>
+            <h2>我如何选型</h2>
+            <p>如果项目强调可定制和复杂状态编排，我会优先 React + Zustand/Redux Toolkit；如果团队成员层次更丰富、希望快速稳定交付，我更偏向 Vue + Pinia。</p>
+            <h2>工程化是共同语言</h2>
+            <p>无论哪套框架，真正拉开效率差距的是工程标准：目录分层、组件约束、提交规范、自动化测试和性能监控。框架只是起点，体系才是上限。</p>
+            <h2>当前关注点</h2>
+            <p>我最近在研究 React Server Components 的落地边界，以及 Vue 在大型内容站中的缓存策略。目标是把“快”从加载速度扩展到开发速度和迭代速度。</p>
+        </article>
+    </div>
+</body>
+</html>

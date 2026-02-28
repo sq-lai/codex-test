@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Nexus：下一代终端交互 CLI | LSQ Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color:#050505; --text-primary:#fff; --text-secondary:#a1a1aa; --card-bg:rgba(255,255,255,.03); --card-border:rgba(255,255,255,.08); --accent-1:#c084fc; --accent-2:#38bdf8; --accent-3:#f472b6; }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins','Noto Sans SC',sans-serif;background:var(--bg-color);color:var(--text-primary);line-height:1.8;min-height:100vh;overflow-x:hidden}
+        .bg-glow{position:fixed;width:54vw;height:54vw;top:-24vw;left:-20vw;z-index:-1;filter:blur(90px);background:radial-gradient(circle,rgba(56,189,248,.16) 0%,rgba(244,114,182,.08) 50%,transparent 100%);animation:float 16s infinite alternate ease-in-out}
+        .bg-glow:nth-child(2){top:auto;left:auto;right:-18vw;bottom:-16vw;background:radial-gradient(circle,rgba(192,132,252,.15) 0%,rgba(56,189,248,.09) 50%,transparent 100%);animation-delay:-9s}
+        @keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(7vw,8vh) scale(1.1)}}
+        .container{max-width:900px;margin:0 auto;padding:4rem 1.5rem 5rem}
+        .back-link{display:inline-block;text-decoration:none;color:var(--text-primary);border:1px solid var(--card-border);background:var(--card-bg);padding:.55rem 1rem;border-radius:999px;margin-bottom:2rem;transition:.25s}
+        .back-link:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.45)}
+        article{background:var(--card-bg);border:1px solid var(--card-border);border-radius:28px;padding:2.2rem;backdrop-filter:blur(14px)}
+        .tag{display:inline-block;padding:.35rem .9rem;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;background:rgba(56,189,248,.2);margin-bottom:1rem}
+        h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.25;margin-bottom:.7rem;background:linear-gradient(135deg,var(--accent-2),var(--accent-1),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .meta{color:#71717a;margin-bottom:1.6rem;font-size:.92rem}
+        p{color:var(--text-secondary);margin-bottom:1.2rem}
+        h2{font-size:1.35rem;margin:2rem 0 .7rem;color:var(--text-primary)}
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div><div class="bg-glow"></div>
+    <div class="container">
+        <a class="back-link" href="../index.html">← 返回首页</a>
+        <article>
+            <span class="tag">开源项目</span>
+            <h1>Project Nexus：下一代终端交互 CLI</h1>
+            <div class="meta">Rust + Node.js + AI 工作流</div>
+            <p>Project Nexus 是我正在推进的一个实验项目，目标是把传统命令行升级为“任务型协作界面”：你不需要记住复杂参数，只需要描述目标，CLI 会给出分步执行路径。</p>
+            <h2>核心能力</h2>
+            <p>它支持上下文感知命令建议、项目结构自动识别、以及常见任务模板（如发布、回滚、脚本生成）。在复杂仓库里，能明显降低认知负担。</p>
+            <h2>为什么要做它</h2>
+            <p>现代开发者每天都在工具之间切换：IDE、终端、浏览器、文档平台。Nexus 的方向是把这些断点串起来，让终端成为更聪明的中枢，而不是被动输入框。</p>
+            <h2>下一步计划</h2>
+            <p>我会优先开放插件系统，让团队可以按自己的流程扩展命令能力。后续还会补上可视化任务时间线，用来回看执行链路和性能瓶颈。</p>
+        </article>
+    </div>
+</body>
+</html>
